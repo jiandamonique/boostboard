@@ -54,6 +54,17 @@ input,select{width:100%;height:47px;border:1px solid #a8bbbc;border-radius:4px;c
 .result-card{background:#fff;border:1px solid var(--line);border-radius:5px;padding:20px;display:flex;flex-direction:column;gap:10px}
 .result-card img{width:100%;height:140px;border-radius:4px;object-fit:cover;display:block}
 .result-card > a:first-child{display:block}
+/* Carousel */
+.card-carousel{position:relative;width:100%;height:140px;border-radius:4px;overflow:hidden;user-select:none}
+.card-carousel .carousel-track{display:flex;height:100%;transition:transform .3s ease}
+.card-carousel .carousel-track img{min-width:100%;width:100%;height:140px;object-fit:cover;flex-shrink:0;border-radius:0}
+.carousel-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.45);border:none;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1;padding:0;z-index:2;transition:background .15s}
+.carousel-btn:hover{background:rgba(0,0,0,.7)}
+.carousel-btn.prev{left:6px}
+.carousel-btn.next{right:6px}
+.carousel-dots{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:2}
+.carousel-dots span{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);cursor:pointer;transition:background .15s}
+.carousel-dots span.active{background:#fff}
 .result-card h3{font-size:17px;letter-spacing:-.3px}
 .result-card p{font-size:14px;margin:0}
 .card-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto}
@@ -294,10 +305,18 @@ input,select{width:100%;height:47px;border:1px solid #a8bbbc;border-radius:4px;c
     const link = safeLink(c.link);
     const href = link ? escapeHtml(link) : '';
     const ext = 'target="_blank" rel="noopener noreferrer"';
-    const img = `<img src="${escapeHtml(safeImage(c.imageUrl))}" alt="${name}" onerror="this.onerror=null;this.src='./first-light.jpg'">`;
+    const imgs = Array.isArray(c.images) && c.images.length > 1 ? c.images : null;
+    const imgMedia = imgs
+      ? `<div class="card-carousel" data-idx="0">
+           <div class="carousel-track">${imgs.map((src,i) => `<img src="${escapeHtml(safeImage(src))}" alt="${name}${i>0?' photo '+(i+1):''}" loading="${i===0?'eager':'lazy'}" onerror="this.onerror=null;this.src='./first-light.jpg'">`).join('')}</div>
+           <button class="carousel-btn prev" aria-label="Previous image">&#8249;</button>
+           <button class="carousel-btn next" aria-label="Next image">&#8250;</button>
+           <div class="carousel-dots">${imgs.map((_,i) => `<span${i===0?' class="active"':''}></span>`).join('')}</div>
+         </div>`
+      : `<img src="${escapeHtml(safeImage(c.imageUrl))}" alt="${name}" onerror="this.onerror=null;this.src='./first-light.jpg'">`;
     return `
       <div class="result-card">
-        ${link ? `<a href="${href}" ${ext} aria-label="View ${name}">${img}</a>` : img}
+        ${imgs ? imgMedia : (link ? `<a href="${href}" ${ext} aria-label="View ${name}">${imgMedia}</a>` : imgMedia)}
         <div class="result-tags">
           <div class="tags">
             <span class="tier-badge ${tierBadgeClass}">${escapeHtml(tierBadgeText)}</span>
@@ -483,6 +502,38 @@ input,select{width:100%;height:47px;border:1px solid #a8bbbc;border-radius:4px;c
     });
   }
   })();
+
+  // Carousel interaction — wires up all .card-carousel elements in the grid
+  function initCarousels(container) {
+    container.querySelectorAll('.card-carousel').forEach(car => {
+      const track = car.querySelector('.carousel-track');
+      const dots  = car.querySelectorAll('.carousel-dots span');
+      const total = dots.length;
+      let idx = 0;
+
+      function goTo(n) {
+        idx = (n + total) % total;
+        track.style.transform = `translateX(-${idx * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+        car.dataset.idx = idx;
+      }
+
+      car.querySelector('.prev').addEventListener('click', e => { e.preventDefault(); goTo(idx - 1); });
+      car.querySelector('.next').addEventListener('click', e => { e.preventDefault(); goTo(idx + 1); });
+      dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
+    });
+  }
+
+  // Re-init after each render (the grid is rebuilt on filter/sort)
+  const _origRender = typeof renderSection !== 'undefined' ? renderSection : null;
+  document.addEventListener('carousels-init', e => initCarousels(e.detail || document));
+
+  // Patch: call initCarousels after the grid is written to the DOM
+  // board.html uses area.innerHTML = ... so we watch the area element
+  const _area = document.getElementById('results');
+  if (_area) {
+    new MutationObserver(() => initCarousels(_area)).observe(_area, { childList: true, subtree: false });
+  }
 </script>
 </body>
 </html>

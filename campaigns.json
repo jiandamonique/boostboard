@@ -1053,5 +1053,31 @@
     "amountRaised": 21312,
     "goalAmount": 22000,
     "wellOnTheirWay": true
+  },
+  {
+    "id": "c056",
+    "name": "Help a Family Adopt \u2014 First $500 Sprint",
+    "description": "Jami Johnson has completed her home study and is raising funds to bring a child home from Kenya by December 18. The First $500 Sprint asks 48 people to give $10 each \u2014 $20 raised so far, $480 to go.",
+    "link": "https://www.gofundme.com/f/jamis-journey-helping-hope-orphanage-and-a-child-come-home",
+    "imageUrl": "./campaigns/campaign-help-a-family-adopt-first-500-sprint.jpg",
+    "images": [
+      "./campaigns/campaign-help-a-family-adopt-first-500-sprint.jpg",
+      "./campaigns/campaign-help-a-family-adopt-first-500-sprint-2.jpg",
+      "./campaigns/campaign-help-a-family-adopt-first-500-sprint-3.jpg"
+    ],
+    "donationCount": 3,
+    "amountRaised": 20,
+    "goalAmount": 500,
+    "submittedDate": "2026-12-04",
+    "lastFeatured": null,
+    "category": [
+      "Family Support",
+      "International Aid"
+    ],
+    "communities": [],
+    "pinned": false,
+    "pinReason": "",
+    "reported": false,
+    "lowEngagementFlag": false
   }
 ]
