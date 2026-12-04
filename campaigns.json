@@ -1075,6 +1075,30 @@
       "International Aid"
     ],
     "communities": [],
+    "pinned": true,
+    "pinnedUntil": "2026-12-18",
+    "pinReason": "First organic submission — urgent deadline Dec 18, needs immediate visibility",
+    "reported": false,
+    "lowEngagementFlag": false
+  },
+  {
+    "id": "c057",
+    "name": "100 Metre Edible Hedge for Footpath Walkers and Wildlife",
+    "description": "Jason King is planting a 100-metre edible hedge alongside a popular public footpath in Haute Vienne, France — free fruit, nuts and berries for walkers, plus benches to rest and enjoy the countryside. Blackberries, hazelnuts, pears, persimmon and more. Already started; every donation goes straight to plants.",
+    "link": "https://www.gofundme.com/f/100-metre-edible-hedge-for-footpath-walkers-and-wildlife",
+    "imageUrl": "./campaigns/campaign-100-metre-edible-hedge-footpath-walkers-wildlife.webp",
+    "images": [
+      "./campaigns/campaign-100-metre-edible-hedge-footpath-walkers-wildlife.webp",
+      "./campaigns/campaign-100-metre-edible-hedge-footpath-walkers-wildlife-2.jpg"
+    ],
+    "donationCount": 2,
+    "amountRaised": 65,
+    "goalAmount": 1400,
+    "currency": "EUR",
+    "submittedDate": "2026-12-04",
+    "lastFeatured": null,
+    "category": ["Environment", "Community"],
+    "communities": [],
     "pinned": false,
     "pinReason": "",
     "reported": false,
