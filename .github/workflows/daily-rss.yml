@@ -1,15 +1,15 @@
-name: Daily campaign rotation and RSS regeneration
+name: Daily RSS spotlight
 
 on:
   schedule:
-    - cron: "0 13 * * *"   # 13:00 UTC daily
-  workflow_dispatch: {}
+    - cron: "0 13 * * *"   # 13:00 UTC daily (private repo's daily-notify runs at 13:30, after this)
+  workflow_dispatch: {}     # run manually from GitHub Actions tab to force an immediate update
 
 permissions:
   contents: write
 
 jobs:
-  daily-rotation:
+  rss:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,20 +19,25 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Stamp today's featured campaigns
+      # mark-featured.js must run first: it picks the spotlight, stamps
+      # lastFeatured on all featured campaigns, and writes daily-spotlight.json
+      # which generate-rss.js reads. It also logs milestone events.
+      - name: Stamp lastFeatured + write spotlight
+        id: mark
+        continue-on-error: true
         run: node mark-featured.js
 
-      - name: Regenerate RSS feed
+      # generate-rss.js reads daily-spotlight.json written above.
+      # If mark failed, this will exit cleanly (no spotlight file → no update).
+      - name: Generate RSS feed
+        id: rss
+        continue-on-error: true
         run: node generate-rss.js
 
-      - name: Commit and push updates
+      - name: Commit updated files
         run: |
           git config user.name "boost-board-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add campaigns.json board-data.js rss.xml metrics-log.json
-          git diff --cached --quiet || git commit -m "Daily: rotate campaigns and regenerate RSS
-
-- mark-featured.js: stamp lastFeatured on today's selections
-- generate-rss.js: update RSS feed with current spotlight
-- metrics-log.json: track first-donor and graduation milestones"
+          git add rss.xml campaigns.json board-data.js daily-spotlight.json metrics-log.json
+          git diff --cached --quiet || git commit -m "Daily: RSS spotlight + lastFeatured stamps ($(date -u +%Y-%m-%d), mark=${{ steps.mark.outcome }}, rss=${{ steps.rss.outcome }})"
           git push
