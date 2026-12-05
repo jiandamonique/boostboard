@@ -1,0 +1,192 @@
+{
+  "firstDonorEvents": [
+    {
+      "date": "2026-12-05",
+      "campaignId": "c002",
+      "campaignName": "Help Simba with Emergency Hospital Stay and Treatment",
+      "note": "First donor recorded (donationCount: 3)"
+    },
+    {
+      "date": "2026-12-05",
+      "campaignId": "c004",
+      "campaignName": "Paint Liverpool Better",
+      "note": "First donor recorded (donationCount: 4)"
+    },
+    {
+      "date": "2026-12-05",
+      "campaignId": "c006",
+      "campaignName": "Midnight's Operation",
+      "note": "First donor recorded (donationCount: 3)"
+    },
+    {
+      "date": "2026-12-05",
+      "campaignId": "c009",
+      "campaignName": "Family in Desperate Situation",
+      "note": "First donor recorded (donationCount: 4)"
+    },
+    {
+      "date": "2026-12-05",
+      "campaignId": "c011",
+      "campaignName": "Help WIKIF Build Community Water Taps in Buea, Cameroon",
+      "note": "First donor recorded (donationCount: 2)"
+    },
+    {
+      "date": "2026-12-05",
+      "campaignId": "c013",
+      "campaignName": "Support Savannahs Legal Fight",
+      "note": "First donor recorded (donationCount: 1)"
+    },
+    {
+      "date": "2026-12-05",
+      "campaignId": "c016",
+      "campaignName": "Help Us Open a Safe Haven for Survivors",
+      "note": "First donor recorded (donationCount: 4)"
+    },
+    {
+      "date": "2026-12-05",
+      "campaignId": "c030",
+      "campaignName": "Support My Recovery and Legal Journey",
+      "note": "First donor recorded (donationCount: 4)"
+    },
+    {
+      "date": "2026-12-05",
+      "campaignId": "c032",
+      "campaignName": "Care for 3 Dogs Left on My Patio",
+      "note": "First donor recorded (donationCount: 3)"
+    },
+    {
+      "date": "2026-12-05",
+      "campaignId": "c033",
+      "campaignName": "Disabled Family in Rural Area Needing Safe Transportation",
+      "note": "First donor recorded (donationCount: 4)"
+    },
+    {
+      "date": "2026-12-05",
+      "campaignId": "c034",
+      "campaignName": "Sustaining Free Tools for Artists",
+      "note": "First donor recorded (donationCount: 1)"
+    },
+    {
+      "date": "2026-12-05",
+      "campaignId": "c044",
+      "campaignName": "Emergency for Miko: Exams and Care After a Stroke",
+      "note": "First donor recorded (donationCount: 3)"
+    },
+    {
+      "date": "2026-12-05",
+      "campaignId": "c045",
+      "campaignName": "Help Tara Replace a Totaled Car",
+      "note": "First donor recorded (donationCount: 4)"
+    },
+    {
+      "date": "2026-12-05",
+      "campaignId": "c056",
+      "campaignName": "Help a Family Adopt — First $500 Sprint",
+      "note": "First donor recorded (donationCount: 3)"
+    },
+    {
+      "date": "2026-12-05",
+      "campaignId": "c057",
+      "campaignName": "100 Metre Edible Hedge for Footpath Walkers and Wildlife",
+      "note": "First donor recorded (donationCount: 2)"
+    }
+  ],
+  "graduationEvents": [
+    {
+      "date": "2026-12-05",
+      "campaignId": "c007",
+      "campaignName": "Give a Dog a Second Chance",
+      "note": "Graduated off active board (donationCount: 10, amountRaised: 180)"
+    },
+    {
+      "date": "2026-12-05",
+      "campaignId": "c010",
+      "campaignName": "Help Aubry Return to ORU for Sophomore Year",
+      "note": "Graduated off active board (donationCount: 30, amountRaised: 1513)"
+    },
+    {
+      "date": "2026-12-05",
+      "campaignId": "c027",
+      "campaignName": "Help Imani Achieve Her College Dreams",
+      "note": "Graduated off active board (donationCount: 10, amountRaised: 765)"
+    },
+    {
+      "date": "2026-12-05",
+      "campaignId": "c029",
+      "campaignName": "Help Sustain Lisa Hartouni's Work",
+      "note": "Graduated off active board (donationCount: 13, amountRaised: 1215)"
+    },
+    {
+      "date": "2026-12-05",
+      "campaignId": "c035",
+      "campaignName": "Raising Funds for Kiva's Entrepreneurs",
+      "note": "Graduated off active board (donationCount: 22, amountRaised: 420)"
+    },
+    {
+      "date": "2026-12-05",
+      "campaignId": "c036",
+      "campaignName": "Help Desmon Keep Serving the Community",
+      "note": "Graduated off active board (donationCount: 21, amountRaised: 770)"
+    },
+    {
+      "date": "2026-12-05",
+      "campaignId": "c037",
+      "campaignName": "Help Michael and Fiancée Begin Married Life",
+      "note": "Graduated off active board (donationCount: 13, amountRaised: 372)"
+    },
+    {
+      "date": "2026-12-05",
+      "campaignId": "c039",
+      "campaignName": "Help Jonathan Get Life-Changing Jaw Surgery",
+      "note": "Graduated off active board (donationCount: 213, amountRaised: 18430)"
+    },
+    {
+      "date": "2026-12-05",
+      "campaignId": "c040",
+      "campaignName": "Help Us Build a Community Coffee House",
+      "note": "Graduated off active board (donationCount: 25, amountRaised: 1010)"
+    },
+    {
+      "date": "2026-12-05",
+      "campaignId": "c046",
+      "campaignName": "Pen y Fan Horseshoe Walk Pontnewydd United U8s",
+      "note": "Graduated off active board (donationCount: 14, amountRaised: 245)"
+    },
+    {
+      "date": "2026-12-05",
+      "campaignId": "c050",
+      "campaignName": "Support Janet and Eric Through Hard Times",
+      "note": "Graduated off active board (donationCount: 11, amountRaised: 1490)"
+    },
+    {
+      "date": "2026-12-05",
+      "campaignId": "c051",
+      "campaignName": "I Need Your Help To Get Through This Difficult Time",
+      "note": "Graduated off active board (donationCount: 235, amountRaised: 6097)"
+    },
+    {
+      "date": "2026-12-05",
+      "campaignId": "c052",
+      "campaignName": "James Said We Can't—Buy Boo-Boo an RV",
+      "note": "Graduated off active board (donationCount: 22, amountRaised: 460)"
+    },
+    {
+      "date": "2026-12-05",
+      "campaignId": "c053",
+      "campaignName": "Help Margo Recover Financially and Get A Car",
+      "note": "Graduated off active board (donationCount: 16, amountRaised: 670)"
+    },
+    {
+      "date": "2026-12-05",
+      "campaignId": "c054",
+      "campaignName": "Donate for Sage's Medical Treatment",
+      "note": "Graduated off active board (donationCount: 19, amountRaised: 889)"
+    },
+    {
+      "date": "2026-12-05",
+      "campaignId": "c055",
+      "campaignName": "Care for Mr. Roy in His Time of Need",
+      "note": "Graduated off active board (donationCount: 482, amountRaised: 21312)"
+    }
+  ]
+}
