@@ -40,6 +40,7 @@ const CAMPAIGNS_FILE = path.join(__dirname, 'campaigns.json');
 const BOARD_DATA_FILE = path.join(__dirname, 'board-data.js');
 const METRICS_LOG_FILE = path.join(__dirname, 'metrics-log.json');
 const SPOTLIGHT_FILE = path.join(__dirname, 'daily-spotlight.json');
+const FEATURED_LOG_FILE = path.join(__dirname, 'featured-log.json');
 const ZERO_SECTION_SIZE = 15;
 const TLC_SECTION_SIZE = 10;
 
@@ -230,6 +231,33 @@ function main() {
   fs.writeFileSync(BOARD_DATA_FILE, updatedBoardData);
 
   console.log(`Stamped lastFeatured=${today} on ${changed} campaign(s). Updated campaigns.json and board-data.js.`);
+
+  // Append a daily entry to featured-log.json so Jay can audit which
+  // campaigns were shown each day, spot duplicates, or catch a stuck campaign.
+  // Structure: array of { date, spotlight, zeroSection[], tlcSection[] }
+  // Each entry has id + name so it's readable without cross-referencing JSON.
+  function loadFeaturedLog() {
+    try { return JSON.parse(fs.readFileSync(FEATURED_LOG_FILE, 'utf8')); }
+    catch (e) { return []; }
+  }
+  const featuredLog = loadFeaturedLog();
+  const todayEntry = {
+    date: today,
+    spotlight: spotlight ? { id: spotlight.id, name: spotlight.name } : null,
+    zeroSection: zeroSection.map(c => ({ id: c.id, name: c.name })),
+    tlcSection:  tlcSection.map(c => ({ id: c.id, name: c.name })),
+  };
+  // Replace any existing entry for today (safe to run script twice)
+  const existingIdx = featuredLog.findIndex(e => e.date === today);
+  if (existingIdx >= 0) {
+    featuredLog[existingIdx] = todayEntry;
+  } else {
+    featuredLog.push(todayEntry);
+  }
+  // Keep log sorted newest-first for easy reading
+  featuredLog.sort((a, b) => b.date.localeCompare(a.date));
+  fs.writeFileSync(FEATURED_LOG_FILE, JSON.stringify(featuredLog, null, 2) + '\n');
+  console.log(`featured-log.json updated — ${featuredLog.length} day(s) on record.`);
 }
 
 main();

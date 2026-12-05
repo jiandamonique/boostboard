@@ -189,7 +189,7 @@ input,select{width:100%;height:47px;border:1px solid #a8bbbc;border-radius:4px;c
     document.getElementById('search').value = '';
     document.getElementById('funding').value = '';
     const { eligible } = (function() {
-      const el = campaigns.filter(c => !c.reported && (tierOf(c) !== 'rising' || qualifiesAsFallback(c) || qualifiesAsWellOnWay(c)));
+      const el = campaigns.filter(c => !c.reported && c.status !== 'closed' && (tierOf(c) !== 'rising' || qualifiesAsFallback(c) || qualifiesAsWellOnWay(c)));
       return { eligible: el };
     })();
 
@@ -397,7 +397,7 @@ input,select{width:100%;height:47px;border:1px solid #a8bbbc;border-radius:4px;c
 
     // "See all N campaigns" link — shows total across all tiers, not just eligible.
     // Gray always (including visited state) so it's subtle, not competing with content.
-    const totalActive = campaigns.filter(c => !c.reported).length;
+    const totalActive = campaigns.filter(c => !c.reported && c.status !== 'closed').length;
     const seeAllLink = document.getElementById('seeAllLink');
     if (seeAllLink) {
       seeAllLink.textContent = `See all ${totalActive} campaigns →`;
@@ -424,6 +424,7 @@ input,select{width:100%;height:47px;border:1px solid #a8bbbc;border-radius:4px;c
           window.location.href = `./submit.html?report=${encodeURIComponent(btn.dataset.id)}&name=${encodeURIComponent(btn.dataset.name)}`;
         });
       });
+      initCarousels(area);
     }
   }
 
@@ -524,16 +525,7 @@ input,select{width:100%;height:47px;border:1px solid #a8bbbc;border-radius:4px;c
     });
   }
 
-  // Re-init after each render (the grid is rebuilt on filter/sort)
-  const _origRender = typeof renderSection !== 'undefined' ? renderSection : null;
   document.addEventListener('carousels-init', e => initCarousels(e.detail || document));
-
-  // Patch: call initCarousels after the grid is written to the DOM
-  // board.html uses area.innerHTML = ... so we watch the area element
-  const _area = document.getElementById('results');
-  if (_area) {
-    new MutationObserver(() => initCarousels(_area)).observe(_area, { childList: true, subtree: false });
-  }
 </script>
 </body>
 </html>

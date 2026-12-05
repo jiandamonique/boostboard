@@ -143,7 +143,7 @@ function selectSection(pool, size) {
 
 function computeToday() {
   const eligible = campaigns.filter(c =>
-    !c.reported && (tierOf(c) !== 'rising' || qualifiesAsFallback(c) || qualifiesAsWellOnWay(c))
+    !c.reported && c.status !== 'closed' && (tierOf(c) !== 'rising' || qualifiesAsFallback(c) || qualifiesAsWellOnWay(c))
   );
   const pinnedAny = eligible.filter(c => isPinned(c));
   const seedPool = eligible.filter(c => tierOf(c) === 'seed');

@@ -72,6 +72,8 @@ h2#resultCount{font-size:18px;font-weight:600;margin:0}
 .tier-badge.tier-first-ten{background:#ecfdf5;color:#065f46}
 .tier-badge.tier-rising{background:#fff7ed;color:#9a3412}
 .tier-badge.tier-wellonway{background:#fefce8;color:#854d0e}
+.tier-badge.tier-closed{background:#f1f5f9;color:#64748b}
+.result-card--closed{opacity:0.82}
 .select-label{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);cursor:pointer;white-space:nowrap;padding-top:2px}
 .result-card h3{font-size:16px;line-height:1.35;margin:10px 16px 6px}
 .title-link{text-decoration:none;color:inherit}
@@ -132,7 +134,7 @@ h2#resultCount{font-size:18px;font-weight:600;margin:0}
   <button type="button" id="viewAll" aria-pressed="true">All</button>
   <button type="button" id="viewArchive" aria-pressed="false">Archive</button>
 </div>
-<div id="archiveNote" class="archive-note" hidden>Campaigns that have moved on from the board — they've built enough support to stand on their own.</div>
+<div id="archiveNote" class="archive-note" hidden>Campaigns that have moved on from the board — they've built enough support to stand on their own. Campaigns marked <strong>Campaign closed</strong> are ones a volunteer visited and found the page wasn't available — we don't have any other details.</div>
 <div class="tools">
 <div class="search-row">
 <div><label for="search">Find a campaign</label><div class="search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg><input type="search" id="search" placeholder="Search by cause, name, or story" autocomplete="off"></div></div>
@@ -169,8 +171,8 @@ h2#resultCount{font-size:18px;font-weight:600;margin:0}
     let currentPage = 1;
 
     // All = every non-reported campaign. Archive = graduated (reported) campaigns.
-    const allActive   = campaigns.filter(c => !c.reported);
-    const allArchived = campaigns.filter(c => c.reported);
+    const allActive   = campaigns.filter(c => !c.reported && c.status !== 'closed');
+    const allArchived = campaigns.filter(c => c.reported || c.status === 'closed');
     let viewMode = 'all'; // 'all' | 'archive'
 
     // Toggle wiring
@@ -276,20 +278,23 @@ h2#resultCount{font-size:18px;font-weight:600;margin:0}
              <div class="carousel-dots">${imgs.map((_,i) => `<span${i===0?' class="active"':''}></span>`).join('')}</div>
            </div>`
         : `<img src="${escapeHtml(safeImage(c.imageUrl))}" alt="${name}" onerror="this.onerror=null;this.src='./first-light.jpg'">`;
+      const isClosed = c.status === 'closed';
       return `
-        <div class="result-card">
-          ${imgs ? imgMedia : (link ? `<a href="${href}" ${ext} aria-label="View ${name}">${imgMedia}</a>` : imgMedia)}
+        <div class="result-card${isClosed ? ' result-card--closed' : ''}">
+          ${imgs ? imgMedia : (!isClosed && link ? `<a href="${href}" ${ext} aria-label="View ${name}">${imgMedia}</a>` : imgMedia)}
           <div class="result-tags">
             <div class="tags">
-              <span class="tier-badge ${tierBadgeClass}">${escapeHtml(tierBadgeText)}</span>
-              ${tierStatusLabel ? `<span class="tier-badge tier-wellonway">${escapeHtml(tierStatusLabel)}</span>` : ''}
+              ${c.status === 'closed'
+                ? `<span class="tier-badge tier-closed">Campaign closed</span>`
+                : `<span class="tier-badge ${tierBadgeClass}">${escapeHtml(tierBadgeText)}</span>
+              ${tierStatusLabel ? `<span class="tier-badge tier-wellonway">${escapeHtml(tierStatusLabel)}</span>` : ''}`}
               ${(Array.isArray(c.category) ? c.category : []).slice(0,2).map(cat => `<span class="tag">${escapeHtml(cat)}</span>`).join('')}
             </div>
           </div>
-          ${link ? `<a class="title-link" href="${href}" ${ext}><h3>${name}</h3></a>` : `<h3>${name}</h3>`}
+          ${!isClosed && link ? `<a class="title-link" href="${href}" ${ext}><h3>${name}</h3></a>` : `<h3>${name}</h3>`}
           <p>${escapeHtml(c.description)}</p>
-          ${progressHtml(c)}
-          ${c.language && !/^en/i.test(c.language) && link ? `<a class="translate-link" href="https://translate.google.com/translate?sl=auto&tl=en&u=${encodeURIComponent(link)}" ${ext}>Translate campaign →</a>` : ''}
+          ${isClosed ? `<p style="font-size:12px;color:var(--muted);margin:4px 0 0;font-style:italic">One of our volunteers checked and found the page wasn't available — we don't have any other details.</p>` : progressHtml(c)}
+          ${!isClosed && c.language && !/^en/i.test(c.language) && link ? `<a class="translate-link" href="https://translate.google.com/translate?sl=auto&tl=en&u=${encodeURIComponent(link)}" ${ext}>Translate campaign →</a>` : ''}
           <div class="card-actions">
             ${link ? `<a class="text-link" href="${href}" ${ext}>View campaign <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>` : '<span></span>'}
             <button class="report-link" data-id="${escapeHtml(c.id)}" data-name="${name}" title="Report a concern, or let us know this campaign already has donations">Report / Update</button>
@@ -379,6 +384,7 @@ h2#resultCount{font-size:18px;font-weight:600;margin:0}
           window.location.href = `./submit.html?report=${encodeURIComponent(btn.dataset.id)}&name=${encodeURIComponent(btn.dataset.name)}`;
         });
       });
+      initCarousels(area);  // direct call after innerHTML — fixes carousel buttons not responding
 
       if (totalPages > 1) {
         document.getElementById('prevBtn')?.addEventListener('click', () => {
@@ -420,11 +426,7 @@ h2#resultCount{font-size:18px;font-weight:600;margin:0}
     });
   }
 
-  // Watch the results area and re-init carousels after each render
-  const _area = document.getElementById('results');
-  if (_area) {
-    new MutationObserver(() => initCarousels(_area)).observe(_area, { childList: true, subtree: false });
-  }
+  document.addEventListener('carousels-init', e => initCarousels(e.detail || document));
 </script>
 </body>
 </html>

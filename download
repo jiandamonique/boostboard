@@ -1,4 +1,3 @@
-*.zip
-*DO-NOT-COMMIT*
-*INTERNAL*
-internal-docs/
+# Force GitHub to detect and include every file in language statistics
+* linguist-detectable=true
+* -linguist-vendored

@@ -5,14 +5,14 @@
     "communities": [],
     "description": "Rent, groceries, and yoga teacher certification costs while rebuilding after a job loss.",
     "link": "https://gofund.me/869772639",
-    "donationCount": 6,
+    "donationCount": 7,
     "submittedDate": "2026-09-07",
     "lastFeatured": "2026-09-21",
     "pinned": false,
     "reported": false,
     "imageUrl": "./campaigns/campaign-jaye-yoga.webp",
     "pinReason": "",
-    "amountRaised": 260,
+    "amountRaised": 460,
     "goalAmount": 2400,
     "lowEngagementFlag": false,
     "category": [
@@ -39,7 +39,8 @@
     "category": [
       "Animals",
       "Medical"
-    ]
+    ],
+    "currency": "GBP"
   },
   {
     "id": "c003",
@@ -59,7 +60,8 @@
     "imageUrl": "./campaigns/campaign-jimmy.webp",
     "category": [
       "Sports"
-    ]
+    ],
+    "currency": "GBP"
   },
   {
     "id": "c004",
@@ -79,7 +81,8 @@
     "imageUrl": "./campaigns/campaign-liverpool.webp",
     "category": [
       "Community"
-    ]
+    ],
+    "currency": "GBP"
   },
   {
     "id": "c005",
@@ -121,7 +124,8 @@
     "category": [
       "Animals",
       "Medical"
-    ]
+    ],
+    "currency": "GBP"
   },
   {
     "id": "c007",
@@ -129,8 +133,8 @@
     "communities": [],
     "description": "Funding a dog rescue programme that takes in dogs needing a second chance and helps prepare them for a new home.",
     "link": "https://www.gofundme.com/f/give-a-dog-a-second-chance",
-    "donationCount": 8,
-    "amountRaised": 160,
+    "donationCount": 10,
+    "amountRaised": 180,
     "goalAmount": 900,
     "lowEngagementFlag": false,
     "submittedDate": "2026-09-07",
@@ -141,7 +145,8 @@
     "imageUrl": "./campaigns/campaign-dog.webp",
     "category": [
       "Animals"
-    ]
+    ],
+    "currency": "GBP"
   },
   {
     "id": "c008",
@@ -149,8 +154,8 @@
     "communities": [],
     "description": "Raising funds for children's school supplies and education support in the Philippines, tied to a Little Miss PESO UK pageant fundraiser.",
     "link": "https://www.gofundme.com/f/help-eloise-support-childrens-education-in-the-philippines",
-    "donationCount": 8,
-    "amountRaised": 90,
+    "donationCount": 9,
+    "amountRaised": 95,
     "goalAmount": 200,
     "lowEngagementFlag": false,
     "submittedDate": "2026-09-07",
@@ -162,7 +167,8 @@
     "category": [
       "Education",
       "International Aid"
-    ]
+    ],
+    "currency": "GBP"
   },
   {
     "id": "c009",
@@ -183,7 +189,8 @@
     "category": [
       "Housing",
       "Family Support"
-    ]
+    ],
+    "currency": "GBP"
   },
   {
     "id": "c010",
@@ -212,15 +219,15 @@
     "communities": [],
     "description": "WIKIF's fund makes community water taps possible for families across Buea, Cameroon.",
     "link": "https://www.gofundme.com/f/help-wikif-build-community-water-taps-in-buea-cameroon",
-    "donationCount": 1,
+    "donationCount": 2,
     "submittedDate": "2026-09-07",
     "lastFeatured": "2026-09-21",
     "pinned": false,
     "reported": false,
     "imageUrl": "./campaigns/campaign-wikif.webp",
     "pinReason": "",
-    "amountRaised": 5,
-    "goalAmount": 1200,
+    "amountRaised": 52,
+    "goalAmount": 20000,
     "lowEngagementFlag": false,
     "category": [
       "International Aid",
@@ -317,7 +324,7 @@
     "communities": [],
     "description": "Working to open a physical domestic violence shelter offering crisis support and connections to legal and housing resources.",
     "link": "https://www.gofundme.com/f/help-us-open-a-safe-haven-for-survivors-yjg47",
-    "donationCount": 0,
+    "donationCount": 4,
     "submittedDate": "2026-09-10",
     "lastFeatured": "2026-09-21",
     "pinned": false,
@@ -500,14 +507,14 @@
     "communities": [],
     "description": "A recent high school graduate raising support to help make college possible.",
     "link": "https://www.gofundme.com/f/help-imani-achieve-her-college-dreams-sdzj6",
-    "donationCount": 9,
+    "donationCount": 10,
     "submittedDate": "2026-09-15",
     "lastFeatured": null,
     "pinned": false,
     "reported": false,
     "imageUrl": "./campaigns/campaign-help-imani-achieve-her-college-dreams.webp",
     "pinReason": "",
-    "amountRaised": 665,
+    "amountRaised": 765,
     "goalAmount": 1600,
     "lowEngagementFlag": false,
     "category": [
@@ -541,14 +548,14 @@
     "communities": [],
     "description": "Lisa Hartouni has spent decades using photography and community storytelling to document and support her community.",
     "link": "https://www.gofundme.com/f/help-sustain-lisa-hartounis-work",
-    "donationCount": 10,
+    "donationCount": 13,
     "submittedDate": "2026-09-16",
     "lastFeatured": null,
     "pinned": true,
     "reported": false,
     "imageUrl": "./campaigns/campaign-help-sustain-lisa-hartounis-work.webp",
     "pinReason": "Manual spotlight: featured by moderator",
-    "amountRaised": 840,
+    "amountRaised": 1215,
     "goalAmount": 2000,
     "lowEngagementFlag": false,
     "category": [
@@ -688,14 +695,14 @@
     "communities": [],
     "description": "Desmon Connie has been feeding his community for years and is raising funds to secure a food truck or lease a building to keep the business going. Every contribution helps cover the truck, equipment, permits, and startup costs.",
     "link": "https://www.gofundme.com/f/help-desmon-keep-serving-the-community",
-    "donationCount": 19,
+    "donationCount": 21,
     "submittedDate": "2026-09-23",
     "lastFeatured": null,
     "pinned": false,
     "reported": false,
     "imageUrl": "./campaigns/campaign-help-desmon-keep-serving-the-community.png",
     "pinReason": "",
-    "amountRaised": 570,
+    "amountRaised": 770,
     "goalAmount": 2000,
     "lowEngagementFlag": false,
     "category": [
@@ -752,9 +759,9 @@
     "description": "Jonathan has been suffering from debilitating sleep apnea and upper airway resistance syndrome for years, slowly stealing his life from him. He deserves to have the energy to leave his house, meet up with friends, and visit his family. Help him get the double jaw surgery he needs to return to a full life.",
     "imageUrl": "./campaigns/campaign-help-jonathan-get-life-changing-jaw-surgery.webp",
     "submittedDate": "2026-09-25",
-    "donationCount": 148,
-    "amountRaised": 10885,
-    "goalAmount": 16000,
+    "donationCount": 213,
+    "amountRaised": 18430,
+    "goalAmount": 20000,
     "communities": [
       "health",
       "medical"
@@ -823,7 +830,9 @@
       "Animals",
       "Medical"
     ],
-    "submittedDate": "2026-09-27"
+    "submittedDate": "2026-09-27",
+    "status": "closed",
+    "closedDate": "2026-12-04"
   },
   {
     "id": "c045",
@@ -861,7 +870,9 @@
       "Youth",
       "Community",
       "Sports"
-    ]
+    ],
+    "status": "closed",
+    "closedDate": "2026-12-04"
   },
   {
     "id": "c047",
@@ -869,8 +880,8 @@
     "communities": [],
     "description": "David spent over twenty years as a long-haul trucker before debilitating neurological symptoms \u2014 constant dizziness, balance problems, headaches, and double vision \u2014 forced him off the road. He's seen specialists across the board and still has no diagnosis. Raising funds for medical bills, food, and basic living expenses while he keeps searching for answers.",
     "link": "https://www.gofundme.com/f/davids-fight-for-diagnosis",
-    "donationCount": 4,
-    "amountRaised": 340,
+    "donationCount": 5,
+    "amountRaised": 490,
     "goalAmount": 6000,
     "submittedDate": "2026-09-27",
     "pinned": false,
@@ -890,8 +901,8 @@
     "communities": [],
     "description": "Tiffany's father passed away suddenly in Missouri. She's raising funds for funeral costs, cremation, and the transportation needed to bring his remains home to California.",
     "link": "https://www.gofundme.com/f/bring-my-dad-home-to-california",
-    "donationCount": 6,
-    "amountRaised": 870,
+    "donationCount": 7,
+    "amountRaised": 1020,
     "goalAmount": 3500,
     "submittedDate": "2026-10-08",
     "pinned": false,
@@ -911,8 +922,8 @@
     "communities": [],
     "description": "JoAnna survived domestic violence and relocated to safety in a small, rural town. Without access to a vehicle or public transit, she can't reliably reach medical appointments or run essential errands.",
     "link": "https://www.gofundme.com/f/help-joanna-gain-stability-with-reliable-transportation",
-    "donationCount": 2,
-    "amountRaised": 150,
+    "donationCount": 5,
+    "amountRaised": 175,
     "goalAmount": 2000,
     "submittedDate": "2026-10-08",
     "pinned": false,
@@ -932,8 +943,8 @@
     "communities": [],
     "description": "Daniella is raising money for her parents, Janet and Eric. Eric recently lost his job as an electrical engineer and is applying for work while doing DoorDash to help cover bills. The family is struggling to keep up with rent and basic expenses.",
     "link": "https://www.gofundme.com/f/support-janet-and-eric-through-hard-times",
-    "donationCount": 8,
-    "amountRaised": 740,
+    "donationCount": 11,
+    "amountRaised": 1490,
     "goalAmount": 5000,
     "submittedDate": "2026-10-08",
     "pinned": false,
@@ -953,9 +964,9 @@
     "communities": [],
     "description": "Melissa Saastad is navigating a serious personal health crisis and needs help covering essential expenses while she recovers.",
     "link": "https://www.gofundme.com/f/restore-safe-walkways-for-kuna-methodist-church",
-    "donationCount": 11,
-    "amountRaised": 343,
-    "goalAmount": 5500,
+    "donationCount": 235,
+    "amountRaised": 6097,
+    "goalAmount": 6500,
     "submittedDate": "2026-10-13",
     "pinned": false,
     "pinnedUntil": null,
@@ -974,8 +985,8 @@
     "communities": [],
     "description": "Melissa Barnes is raising money to buy a used RV for cross-country travel with her beloved chihuahua Boo-Boo, whose fans have followed their adventures for years.",
     "link": "https://www.gofundme.com/f/james-said-we-cantbuy-booboo-an-rv",
-    "donationCount": 13,
-    "amountRaised": 180,
+    "donationCount": 22,
+    "amountRaised": 460,
     "goalAmount": 15000,
     "submittedDate": "2026-10-13",
     "pinned": false,
@@ -1052,7 +1063,9 @@
     ],
     "amountRaised": 21312,
     "goalAmount": 22000,
-    "wellOnTheirWay": true
+    "wellOnTheirWay": true,
+    "status": "closed",
+    "closedDate": "2026-12-04"
   },
   {
     "id": "c056",
@@ -1077,14 +1090,14 @@
     "communities": [],
     "pinned": true,
     "pinnedUntil": "2026-12-18",
-    "pinReason": "First organic submission — urgent deadline Dec 18, needs immediate visibility",
+    "pinReason": "First organic submission \u2014 urgent deadline Dec 18, needs immediate visibility",
     "reported": false,
     "lowEngagementFlag": false
   },
   {
     "id": "c057",
     "name": "100 Metre Edible Hedge for Footpath Walkers and Wildlife",
-    "description": "Jason King is planting a 100-metre edible hedge alongside a popular public footpath in Haute Vienne, France — free fruit, nuts and berries for walkers, plus benches to rest and enjoy the countryside. Blackberries, hazelnuts, pears, persimmon and more. Already started; every donation goes straight to plants.",
+    "description": "Jason King is planting a 100-metre edible hedge alongside a popular public footpath in Haute Vienne, France \u2014 free fruit, nuts and berries for walkers, plus benches to rest and enjoy the countryside. Blackberries, hazelnuts, pears, persimmon and more. Already started; every donation goes straight to plants.",
     "link": "https://www.gofundme.com/f/100-metre-edible-hedge-for-footpath-walkers-and-wildlife",
     "imageUrl": "./campaigns/campaign-100-metre-edible-hedge-footpath-walkers-wildlife.webp",
     "images": [
@@ -1097,7 +1110,10 @@
     "currency": "EUR",
     "submittedDate": "2026-12-04",
     "lastFeatured": null,
-    "category": ["Environment", "Community"],
+    "category": [
+      "Environment",
+      "Community"
+    ],
     "communities": [],
     "pinned": false,
     "pinReason": "",
