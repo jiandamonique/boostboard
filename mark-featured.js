@@ -69,6 +69,28 @@ function isPinned(c) {
   return todayStr <= c.pinnedUntil;
 }
 
+// Pins are a BOUNDED promotion, not a permanent one -- see HOW-TO-PUSH.txt,
+// "PINNED CAMPAIGNS -- 24-hour rule". A campaign with pinned:true and a
+// pinnedUntil date that has passed must be auto-unpinned here -- otherwise
+// isPinned() already treats it as not-pinned for selection purposes, but
+// the stale pinned:true/pinnedUntil fields sit in campaigns.json forever
+// unless something actually clears them. This is that something.
+// Campaigns with pinned:true and NO pinnedUntil are pinned indefinitely by
+// design and are left alone -- only an expired pinnedUntil triggers a clear.
+function expirePins(campaigns) {
+  const todayStr = new Date().toISOString().slice(0, 10);
+  let expiredCount = 0;
+  for (const c of campaigns) {
+    if (c.pinned && c.pinnedUntil && todayStr > c.pinnedUntil) {
+      console.log(`  Auto-unpinned (pinnedUntil ${c.pinnedUntil} has passed): ${c.name}`);
+      c.pinned = false;
+      delete c.pinnedUntil;
+      expiredCount++;
+    }
+  }
+  return expiredCount;
+}
+
 // Identical to board-data.js's selectSection() -- keep both in sync.
 function selectSection(pool, size) {
   const pinned = pool.filter(c => isPinned(c));
@@ -156,6 +178,11 @@ function detectAndLogMilestones(campaigns, metricsLog) {
 function main() {
   const campaigns = JSON.parse(fs.readFileSync(CAMPAIGNS_FILE, 'utf8'));
 
+  const expiredPinCount = expirePins(campaigns);
+  if (expiredPinCount > 0) {
+    console.log(`Auto-unpinned ${expiredPinCount} campaign(s) with an expired pinnedUntil.`);
+  }
+
   const eligible = campaigns.filter(c =>
     !c.reported && (tierOf(c) !== 'rising' || qualifiesAsFallback(c))
   );
@@ -211,8 +238,8 @@ function main() {
     }
   }
 
-  if (changed === 0) {
-    console.log('No lastFeatured updates needed today.');
+  if (changed === 0 && expiredPinCount === 0) {
+    console.log('No lastFeatured updates or pin expirations needed today.');
     return;
   }
 
