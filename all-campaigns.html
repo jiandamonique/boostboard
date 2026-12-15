@@ -281,7 +281,7 @@ h2#resultCount{font-size:18px;font-weight:600;margin:0}
       const isClosed = c.status === 'closed';
       return `
         <div class="result-card${isClosed ? ' result-card--closed' : ''}">
-          ${imgs ? imgMedia : (!isClosed && link ? `<a href="${href}" ${ext} aria-label="View ${name}">${imgMedia}</a>` : imgMedia)}
+          ${!isClosed && link ? `<a href="${href}" ${ext} aria-label="View ${name}">${imgMedia}</a>` : imgMedia}
           <div class="result-tags">
             <div class="tags">
               ${c.status === 'closed'
@@ -422,7 +422,7 @@ h2#resultCount{font-size:18px;font-weight:600;margin:0}
 
       car.querySelector('.prev').addEventListener('click', e => { e.preventDefault(); goTo(idx - 1); });
       car.querySelector('.next').addEventListener('click', e => { e.preventDefault(); goTo(idx + 1); });
-      dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
+      dots.forEach((d, i) => d.addEventListener('click', e => { e.preventDefault(); goTo(i); }));
     });
   }
 
