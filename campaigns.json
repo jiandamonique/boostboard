@@ -5,14 +5,14 @@
     "communities": [],
     "description": "Rent, groceries, and yoga teacher certification costs while rebuilding after a job loss.",
     "link": "https://gofund.me/869772639",
-    "donationCount": 7,
+    "donationCount": 8,
     "submittedDate": "2026-09-07",
     "lastFeatured": "2026-09-21",
     "pinned": false,
     "reported": false,
     "imageUrl": "./campaigns/campaign-jaye-yoga.webp",
     "pinReason": "",
-    "amountRaised": 460,
+    "amountRaised": 560,
     "goalAmount": 2400,
     "lowEngagementFlag": false,
     "category": [
@@ -548,20 +548,19 @@
     "communities": [],
     "description": "Lisa Hartouni has spent decades using photography and community storytelling to document and support her community.",
     "link": "https://www.gofundme.com/f/help-sustain-lisa-hartounis-work",
-    "donationCount": 13,
+    "donationCount": 14,
     "submittedDate": "2026-09-16",
     "lastFeatured": null,
-    "pinned": true,
+    "pinned": false,
     "reported": false,
     "imageUrl": "./campaigns/campaign-help-sustain-lisa-hartounis-work.webp",
     "pinReason": "Manual spotlight: featured by moderator",
-    "amountRaised": 1215,
+    "amountRaised": 1220,
     "goalAmount": 2000,
     "lowEngagementFlag": false,
     "category": [
       "Community"
-    ],
-    "pinnedUntil": "2026-09-26"
+    ]
   },
   {
     "id": "c030",
