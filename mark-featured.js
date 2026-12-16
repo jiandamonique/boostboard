@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 // Stamps lastFeatured on today's spotlight (and zero/TLC section picks)
-// in BOTH campaigns.json and board-data.js, then writes both files back.
+// in campaigns.json.
 //
-// Both, because index.html and board.html only ever load board-data.js
-// (a hardcoded copy of the same array) -- campaigns.json is what the
-// private repo's scripts fetch over the network. Writing only one would
-// silently desync the two and this script would look like it worked
-// while doing nothing for the actual live site. See the project's
-// standing dual-file-sync rule: these two must always match exactly.
+// Only campaigns.json needs writing: board-data.js has no hardcoded copy
+// of the campaigns array to keep in sync -- it fetches campaigns.json
+// live in the browser on every page load (see loadCampaigns() there),
+// the same way pin expiry is self-enforcing client-side with no
+// automation dependency. (An earlier version of this script also tried
+// to rewrite a hardcoded `const campaigns = [...]` array inside
+// board-data.js; that array no longer exists in board-data.js, which
+// made every run of this script abort with "Could not find the
+// campaigns array in board-data.js" -- found and fixed Dec 2026.)
 //
 // Why this exists: board-data.js's selectSection() now orders campaigns
 // by lastFeatured (oldest/never-featured first) instead of a pool-size-
@@ -37,7 +40,6 @@ const fs = require('fs');
 const path = require('path');
 
 const CAMPAIGNS_FILE = path.join(__dirname, 'campaigns.json');
-const BOARD_DATA_FILE = path.join(__dirname, 'board-data.js');
 const METRICS_LOG_FILE = path.join(__dirname, 'metrics-log.json');
 const SPOTLIGHT_FILE = path.join(__dirname, 'daily-spotlight.json');
 const FEATURED_LOG_FILE = path.join(__dirname, 'featured-log.json');
@@ -67,28 +69,6 @@ function isPinned(c) {
   if (!c.pinnedUntil) return true;
   const todayStr = new Date().toISOString().slice(0, 10);
   return todayStr <= c.pinnedUntil;
-}
-
-// Pins are a BOUNDED promotion, not a permanent one -- see HOW-TO-PUSH.txt,
-// "PINNED CAMPAIGNS -- 24-hour rule". A campaign with pinned:true and a
-// pinnedUntil date that has passed must be auto-unpinned here -- otherwise
-// isPinned() already treats it as not-pinned for selection purposes, but
-// the stale pinned:true/pinnedUntil fields sit in campaigns.json forever
-// unless something actually clears them. This is that something.
-// Campaigns with pinned:true and NO pinnedUntil are pinned indefinitely by
-// design and are left alone -- only an expired pinnedUntil triggers a clear.
-function expirePins(campaigns) {
-  const todayStr = new Date().toISOString().slice(0, 10);
-  let expiredCount = 0;
-  for (const c of campaigns) {
-    if (c.pinned && c.pinnedUntil && todayStr > c.pinnedUntil) {
-      console.log(`  Auto-unpinned (pinnedUntil ${c.pinnedUntil} has passed): ${c.name}`);
-      c.pinned = false;
-      delete c.pinnedUntil;
-      expiredCount++;
-    }
-  }
-  return expiredCount;
 }
 
 // Identical to board-data.js's selectSection() -- keep both in sync.
@@ -178,11 +158,6 @@ function detectAndLogMilestones(campaigns, metricsLog) {
 function main() {
   const campaigns = JSON.parse(fs.readFileSync(CAMPAIGNS_FILE, 'utf8'));
 
-  const expiredPinCount = expirePins(campaigns);
-  if (expiredPinCount > 0) {
-    console.log(`Auto-unpinned ${expiredPinCount} campaign(s) with an expired pinnedUntil.`);
-  }
-
   const eligible = campaigns.filter(c =>
     !c.reported && (tierOf(c) !== 'rising' || qualifiesAsFallback(c))
   );
@@ -238,26 +213,14 @@ function main() {
     }
   }
 
-  if (changed === 0 && expiredPinCount === 0) {
-    console.log('No lastFeatured updates or pin expirations needed today.');
+  if (changed === 0) {
+    console.log('No lastFeatured updates needed today.');
     return;
   }
 
-  // Build both files' new contents before writing either one, so a
-  // problem with board-data.js's format can never leave the two files
-  // disagreeing (campaigns.json written, board-data.js silently stale).
-  const boardDataSrc = fs.readFileSync(BOARD_DATA_FILE, 'utf8');
-  const newDecl = `const campaigns = ${JSON.stringify(campaigns, null, 2)};`;
-  const updatedBoardData = boardDataSrc.replace(/const campaigns = \[[\s\S]*?\n\];/, newDecl);
-  if (updatedBoardData === boardDataSrc) {
-    console.error('Could not find the campaigns array in board-data.js -- aborting without writing either file.');
-    process.exit(1);
-  }
-
   fs.writeFileSync(CAMPAIGNS_FILE, JSON.stringify(campaigns, null, 2) + '\n');
-  fs.writeFileSync(BOARD_DATA_FILE, updatedBoardData);
 
-  console.log(`Stamped lastFeatured=${today} on ${changed} campaign(s). Updated campaigns.json and board-data.js.`);
+  console.log(`Stamped lastFeatured=${today} on ${changed} campaign(s). Updated campaigns.json.`);
 
   // Append a daily entry to featured-log.json so Jay can audit which
   // campaigns were shown each day, spot duplicates, or catch a stuck campaign.
