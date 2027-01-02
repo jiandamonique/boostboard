@@ -145,6 +145,10 @@ h2#resultCount{font-size:18px;font-weight:600;margin:0}
 <option value="first_ten">Getting momentum (5–9 donors)</option>
 <option value="rising">Active support (10+ donors)</option>
 </select></div>
+<div><label for="sortBy">Sort by</label><select id="sortBy" autocomplete="off">
+<option value="">Featured order</option>
+<option value="recent">Most recent</option>
+</select></div>
 </div>
 <fieldset class="categories" id="categoryPills"><legend>What matters to you?</legend></fieldset>
 </div>
@@ -166,6 +170,7 @@ h2#resultCount{font-size:18px;font-weight:600;margin:0}
     // a previously-selected filter value and making the page appear empty.
     document.getElementById('search').value = '';
     document.getElementById('funding').value = '';
+    document.getElementById('sortBy').value = '';
 
     const PAGE_SIZE = 50;
     let currentPage = 1;
@@ -323,6 +328,7 @@ h2#resultCount{font-size:18px;font-weight:600;margin:0}
       renderPills();
       const q = document.getElementById('search').value.trim().toLowerCase();
       const fundingFilter = document.getElementById('funding').value;
+      const sortFilter = document.getElementById('sortBy').value;
 
       const pool = viewMode === 'archive' ? allArchived : allActive;
       let results = pool.filter(c => {
@@ -332,7 +338,11 @@ h2#resultCount{font-size:18px;font-weight:600;margin:0}
         return true;
       });
 
-      results.sort((a, b) => TIER_ORDER[tierOf(a)] - TIER_ORDER[tierOf(b)]);
+      if (sortFilter === 'recent') {
+        results.sort((a, b) => (b.submittedDate || '').localeCompare(a.submittedDate || ''));
+      } else {
+        results.sort((a, b) => TIER_ORDER[tierOf(a)] - TIER_ORDER[tierOf(b)]);
+      }
 
       const total = results.length;
       const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
@@ -353,6 +363,7 @@ h2#resultCount{font-size:18px;font-weight:600;margin:0}
         document.getElementById('resetBtn').addEventListener('click', () => {
           document.getElementById('search').value = '';
           document.getElementById('funding').value = '';
+          document.getElementById('sortBy').value = '';
           activeCategory = '';
           render(true);
         });
@@ -402,6 +413,7 @@ h2#resultCount{font-size:18px;font-weight:600;margin:0}
 
     document.getElementById('search').addEventListener('input', () => render(true));
     document.getElementById('funding').addEventListener('change', () => render(true));
+    document.getElementById('sortBy').addEventListener('change', () => render(true));
     render(true);
   })();
 

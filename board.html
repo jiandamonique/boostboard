@@ -124,6 +124,10 @@ input,select{width:100%;height:47px;border:1px solid #a8bbbc;border-radius:4px;c
 <option value="first_ten">Getting momentum (5–9 donors)</option>
 <option value="rising">Active support (10+ donors)</option>
 </select></div>
+<div><label for="sortBy">Sort by</label><select id="sortBy" autocomplete="off">
+<option value="">Featured order</option>
+<option value="recent">Most recent</option>
+</select></div>
 </div>
 <fieldset class="categories" id="categoryPills"><legend>What matters to you?</legend></fieldset>
 </div>
@@ -188,6 +192,7 @@ input,select{width:100%;height:47px;border:1px solid #a8bbbc;border-radius:4px;c
     // a previously-selected filter value and making the board appear empty.
     document.getElementById('search').value = '';
     document.getElementById('funding').value = '';
+    document.getElementById('sortBy').value = '';
     const { eligible } = (function() {
       const el = campaigns.filter(c => !c.reported && c.status !== 'closed' && (tierOf(c) !== 'rising' || qualifiesAsFallback(c) || qualifiesAsWellOnWay(c)));
       return { eligible: el };
@@ -370,6 +375,7 @@ input,select{width:100%;height:47px;border:1px solid #a8bbbc;border-radius:4px;c
     renderPills();
     const q = document.getElementById('search').value.trim().toLowerCase();
     const fundingFilter = document.getElementById('funding').value;
+    const sortFilter = document.getElementById('sortBy').value;
 
     let results = eligible.filter(c => {
       if (fundingFilter && tierOf(c) !== fundingFilter) return false;
@@ -378,18 +384,23 @@ input,select{width:100%;height:47px;border:1px solid #a8bbbc;border-radius:4px;c
       return true;
     });
 
-    // Group by tier, shuffle within each tier by today's date seed, then concat in tier order.
-    const rng = makeDayRng();
-    const byTier = {};
-    results.forEach(c => { const t = tierOf(c); (byTier[t] = byTier[t] || []).push(c); });
-    results = ['seed', 'first_five', 'first_ten', 'rising'].flatMap(t => {
-      const g = byTier[t] || [];
-      for (let i = g.length - 1; i > 0; i--) {
-        const j = Math.floor(rng() * (i + 1));
-        [g[i], g[j]] = [g[j], g[i]];
-      }
-      return g;
-    });
+    if (sortFilter === 'recent') {
+      // Newest submittedDate first, across all tiers.
+      results.sort((a, b) => (b.submittedDate || '').localeCompare(a.submittedDate || ''));
+    } else {
+      // Default: group by tier, shuffle within each tier by today's date seed, then concat in tier order.
+      const rng = makeDayRng();
+      const byTier = {};
+      results.forEach(c => { const t = tierOf(c); (byTier[t] = byTier[t] || []).push(c); });
+      results = ['seed', 'first_five', 'first_ten', 'rising'].flatMap(t => {
+        const g = byTier[t] || [];
+        for (let i = g.length - 1; i > 0; i--) {
+          const j = Math.floor(rng() * (i + 1));
+          [g[i], g[j]] = [g[j], g[i]];
+        }
+        return g;
+      });
+    }
 
     const countEl = document.getElementById('resultCount');
     const area = document.getElementById('resultsArea');
@@ -414,6 +425,7 @@ input,select{width:100%;height:47px;border:1px solid #a8bbbc;border-radius:4px;c
       document.getElementById('resetBtn').addEventListener('click', () => {
         document.getElementById('search').value = '';
         document.getElementById('funding').value = '';
+        document.getElementById('sortBy').value = '';
         activeCategory = '';
         render();
       });
@@ -430,6 +442,7 @@ input,select{width:100%;height:47px;border:1px solid #a8bbbc;border-radius:4px;c
 
   document.getElementById('search').addEventListener('input', render);
   document.getElementById('funding').addEventListener('change', render);
+  document.getElementById('sortBy').addEventListener('change', render);
   render();
 
   const spotlightLinkEl = document.getElementById('spotlightDonateLink');
